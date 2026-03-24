@@ -1,0 +1,12 @@
+results/
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/
+dist/
+build/
+*.so
+.env
+*.zip
+*.npy
+*.csv

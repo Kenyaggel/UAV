@@ -1,0 +1,25 @@
+# Default environment configuration
+env:
+  dt: 0.05
+  max_steps: 500
+  max_velocity: 2.0
+  n_rays: 16
+  sensor_max_range: 5.0
+  n_static_obstacles: 5
+  n_dynamic_obstacles: 0
+  noise_std: 0.0
+  dropout_prob: 0.0
+  bias_drift_std: 0.0
+  goal_threshold: 0.5
+  collision_radius: 0.25
+  bounds_min: [-10.0, -10.0, 0.3]
+  bounds_max: [10.0, 10.0, 10.0]
+
+reward_weights:
+  goal_progress: 10.0
+  collision: -50.0
+  proximity: -1.0
+  goal_reached: 200.0
+  step: -0.1
+  smoothness: -0.5
+  time_efficiency: 50.0

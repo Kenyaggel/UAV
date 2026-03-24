@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd:*)",
+      "Bash(pip install:*)",
+      "Bash(python -c \":*)",
+      "Bash(python evaluation/visualize.py --trajectory results/trajectories.npy --output-dir results/figures)",
+      "Bash(python:*)",
+      "WebFetch(domain:github.com)",
+      "WebSearch",
+      "WebFetch(domain:utiasdsl.github.io)",
+      "WebFetch(domain:medium.com)",
+      "WebFetch(domain:arxiv.org)",
+      "Bash(find /c/Users/user/Desktop/claude_projects/UAV -maxdepth 2 -name README* -o -name *.md)",
+      "Bash(ls -la /c/Users/user/Desktop/claude_projects/UAV/results/*/)",
+      "Bash(grep -v \"^models$\\\\|^logs$\\\\|^best_model$\\\\|^figures$\")"
+    ]
+  }
+}
