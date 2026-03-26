@@ -63,27 +63,30 @@ class RewardLoggingCallback(BaseCallback):
 
     def __init__(self, verbose: int = 0):
         super().__init__(verbose)
-        self._episode_reward_components: dict[str, list[float]] = {}
+        self._per_env_components: dict[int, dict[str, list[float]]] = {}
 
     def _on_step(self) -> bool:
         infos = self.locals.get("infos", [])
         dones = self.locals.get("dones", [])
 
         for i, info in enumerate(infos):
-            # Accumulate reward components
+            if i not in self._per_env_components:
+                self._per_env_components[i] = {}
+
+            # Accumulate reward components for this env
             for key in ["goal_progress", "collision", "proximity", "goal_reached", "step", "smoothness", "time_efficiency"]:
                 reward_key = f"reward_{key}"
                 if reward_key in info:
-                    if reward_key not in self._episode_reward_components:
-                        self._episode_reward_components[reward_key] = []
-                    self._episode_reward_components[reward_key].append(info[reward_key])
+                    if reward_key not in self._per_env_components[i]:
+                        self._per_env_components[i][reward_key] = []
+                    self._per_env_components[i][reward_key].append(info[reward_key])
 
-            # On episode end, log averages
+            # On episode end, log averages for this env only
             if dones is not None and dones[i]:
-                for key, values in self._episode_reward_components.items():
+                for key, values in self._per_env_components[i].items():
                     if values:
                         self.logger.record(f"reward_components/{key}", np.mean(values))
-                self._episode_reward_components = {}
+                self._per_env_components[i] = {}
 
                 # Log episode metrics
                 if "goal_distance" in info:

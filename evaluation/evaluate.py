@@ -108,12 +108,12 @@ def evaluate(
         final_dist = info_dict.get("goal_distance", float("inf"))
         final_distances.append(final_dist)
 
-        if final_dist < 0.5:
-            outcome = "success"
-            successes += 1
-        elif info_dict.get("reward_collision", 0) < -25:
+        if info_dict.get("reward_collision", 0) < 0:
             outcome = "collision"
             collisions += 1
+        elif final_dist < 0.5:
+            outcome = "success"
+            successes += 1
         else:
             outcome = "timeout"
             timeouts += 1
@@ -242,7 +242,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Evaluate trained UAV agent")
     parser.add_argument("--model", type=str, required=True, help="Path to model .zip file")
     parser.add_argument("--episodes", type=int, default=100)
-    parser.add_argument("--deterministic", action="store_true", default=True)
+    parser.add_argument("--stochastic", action="store_true", default=False,
+                        help="Use stochastic (non-deterministic) action selection")
     parser.add_argument("--vec-normalize", type=str, default=None, help="Path to VecNormalize .pkl")
     parser.add_argument("--save-trajectories", action="store_true")
     parser.add_argument("--save-json", action="store_true")
@@ -253,7 +254,7 @@ if __name__ == "__main__":
     evaluate(
         model_path=args.model,
         n_episodes=args.episodes,
-        deterministic=args.deterministic,
+        deterministic=not args.stochastic,
         vec_normalize_path=args.vec_normalize,
         save_trajectories=args.save_trajectories,
         output_dir=args.output_dir,

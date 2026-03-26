@@ -1,5 +1,5 @@
 stable-baselines3[extra]>=2.0
-gymnasium>=0.29
+gymnasium>=1.2
 torch>=2.0
 numpy>=1.24,<2
 matplotlib>=3.7
@@ -8,3 +8,7 @@ pandas>=2.0
 pyyaml>=6.0
 optuna>=3.0
 Pillow>=9.0
+
+# Track B: PyBullet physics validation (optional)
+# pybullet>=3.2            # requires MSVC C++ Build Tools on Windows
+# gym-pybullet-drones>=2.0 # install: pip install git+https://github.com/utiasDSL/gym-pybullet-drones.git

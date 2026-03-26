@@ -202,6 +202,7 @@ class UAVEnv(gym.Env):
         # Ground collision (z < 0.1m)
         if position[2] < 0.1 and not terminated:
             reward += self.reward_weights["collision"]
+            self._reward_components["collision"] = self.reward_weights["collision"]
             terminated = True
 
         # Time limit

@@ -5,6 +5,8 @@ Subclasses BaseAviary to add:
 - PyBullet ray-cast range sensors matching the custom UAVEnv
 - DSLPIDControl for velocity-to-RPM conversion
 
+Compatible with gym-pybullet-drones v2.0+ (uses pyb_freq/ctrl_freq API).
+
 Requires: pip install pybullet gym-pybullet-drones
 (pybullet needs Microsoft Visual C++ 14.0+ Build Tools on Windows)
 """
@@ -44,8 +46,8 @@ if PYBULLET_AVAILABLE:
             sensor_max_range: float = 5.0,
             goal_threshold: float = 0.5,
             gui: bool = False,
-            freq: int = 240,
-            aggregate_phy_steps: int = 12,
+            pyb_freq: int = 240,
+            ctrl_freq: int = 20,
             seed: int | None = None,
         ):
             self._n_obstacles = n_obstacles
@@ -71,8 +73,8 @@ if PYBULLET_AVAILABLE:
                 num_drones=1,
                 physics=Physics.PYB,
                 neighbourhood_radius=np.inf,
-                freq=freq,
-                aggregate_phy_steps=aggregate_phy_steps,
+                pyb_freq=pyb_freq,
+                ctrl_freq=ctrl_freq,
                 gui=gui,
                 obstacles=True,  # triggers _addObstacles()
             )

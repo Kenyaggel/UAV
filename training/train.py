@@ -168,9 +168,12 @@ def train(config_path: str, debug: bool = False, seed_override: int | None = Non
     final_path = os.path.join(save_dir, "ppo_uav_final")
     model.save(final_path)
     env.save(os.path.join(save_dir, "vec_normalize.pkl"))
+    # Also save VecNormalize alongside the best model so they stay paired
+    env.save(os.path.join(best_model_dir, "vec_normalize.pkl"))
 
     print(f"Training complete. Model saved to {final_path}.zip")
     print(f"VecNormalize stats saved to {save_dir}/vec_normalize.pkl")
+    print(f"VecNormalize stats also saved to {best_model_dir}/vec_normalize.pkl")
 
     env.close()
     eval_env.close()
