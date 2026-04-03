@@ -1,0 +1,51 @@
+[
+  {
+    "success_rate": 1.0,
+    "mean_reward": 286.4635231519739,
+    "std_reward": 3.2983500755771313,
+    "noise_std": 0.0,
+    "dropout_prob": 0.0
+  },
+  {
+    "success_rate": 0.6666666666666666,
+    "mean_reward": 196.33241795996824,
+    "std_reward": 143.6377904678489,
+    "noise_std": 0.05,
+    "dropout_prob": 0.0
+  },
+  {
+    "success_rate": 1.0,
+    "mean_reward": 304.02281539328396,
+    "std_reward": 4.177523982199311,
+    "noise_std": 0.1,
+    "dropout_prob": 0.0
+  },
+  {
+    "success_rate": 1.0,
+    "mean_reward": 323.6317968443036,
+    "std_reward": 14.10180572782324,
+    "noise_std": 0.15,
+    "dropout_prob": 0.0
+  },
+  {
+    "success_rate": 1.0,
+    "mean_reward": 296.2687679625039,
+    "std_reward": 26.583234812918928,
+    "noise_std": 0.2,
+    "dropout_prob": 0.0
+  },
+  {
+    "success_rate": 1.0,
+    "mean_reward": 307.88294984058786,
+    "std_reward": 19.050169766729276,
+    "noise_std": 0.25,
+    "dropout_prob": 0.0
+  },
+  {
+    "success_rate": 0.6666666666666666,
+    "mean_reward": 208.59220278759798,
+    "std_reward": 159.97739187301954,
+    "noise_std": 0.3,
+    "dropout_prob": 0.0
+  }
+]

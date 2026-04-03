@@ -1,14 +1,22 @@
-results/
+# Python
 __pycache__/
 *.pyc
-.venv/
-venv/
 *.egg-info/
 .eggs/
 dist/
 build/
 *.so
+
+# Virtual environments
+.venv/
+venv/
+
+# Secrets
 .env
-*.zip
-*.npy
-*.csv
+
+# Training checkpoints (large, ~211MB)
+results/models/*.zip
+results/models/vec_normalize*.pkl
+
+# Keep best model, figures, logs, and trajectories
+# (these are tracked explicitly)
